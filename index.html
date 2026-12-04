@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Libron Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single reading column with one record per project. */
+:root {
+  --paper: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #17202e;
+  --muted: #5a6577;
+  --rule: #dde1e8;
+  --accent: #0e6b6b;
+  --accent-soft: #dff0ee;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f151e;
+    --surface: #17202c;
+    --ink: #e8ecf2;
+    --muted: #a0abbb;
+    --rule: #2a3544;
+    --accent: #5fc4bd;
+    --accent-soft: #163a3b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f151e;
+  --surface: #17202c;
+  --ink: #e8ecf2;
+  --muted: #a0abbb;
+  --rule: #2a3544;
+  --accent: #5fc4bd;
+  --accent-soft: #163a3b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 56px 20px 72px; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header { border-bottom: 1px solid var(--rule); padding-bottom: 32px; }
+.kicker { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: .02em; margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 6vw, 52px); line-height: 1.08; margin: 0 0 14px; text-wrap: balance; }
+.lede { font-size: 18px; color: var(--muted); max-width: 62ch; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.meta li span { display: block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+section { margin-top: 48px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0 0 18px; text-wrap: balance; }
+
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.stack li, .tags li {
+  font-family: var(--font-mono); font-size: 13px;
+  background: var(--accent-soft); color: var(--accent);
+  padding: 3px 10px; border-radius: 4px;
+}
+
+/* Platform timeline */
+.rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.rail li { padding: 14px 16px 0 0; position: relative; }
+.rail li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+.rail .v { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin: 6px 0 2px; }
+.rail p { margin: 0; font-size: 14px; color: var(--muted); }
+.rail strong { font-weight: 600; color: var(--ink); display: block; font-size: 15px; }
+
+/* Projects */
+.sub { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: -8px 0 18px; }
+.project { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 24px; margin-bottom: 16px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.project h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; margin: 0; }
+.project .role { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+.project p { margin: 0; max-width: 68ch; }
+.project dl { margin: 4px 0 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; font-size: 15px; }
+.project dt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 3px; }
+.project dd { margin: 0; }
+.bul { margin: 0; padding-left: 20px; max-width: 68ch; }
+.bul li { margin-bottom: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 600px) {
+  .wrap { padding-top: 36px; }
+  .rail { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--ink); }
+  .rail li { padding: 0 0 20px 20px; }
+  .rail li::before { top: 4px; left: -8px; }
+  .project { padding: 18px; }
+  .project dl { grid-template-columns: 1fr; gap: 2px; }
+  .project dt { padding-top: 8px; }
+}
+
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+.flow li { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; font-size: 14px; position: relative; }
+.flow li small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.flow li + li::before { content: "\2192"; position: absolute; left: -15px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 600; }
+.flow { column-gap: 22px; }
+.flow li.hl { border-color: var(--accent); background: var(--accent-soft); }
+.k { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 -4px; }
+.sec-note { color: var(--muted); max-width: 62ch; margin: -8px 0 20px; }
+.where { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.where li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.where span { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding-top: 3px; }
+@media (max-width: 600px) { .where li { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Portfolio / Selected work</p>
+  <h1>John James Libron</h1>
+  <p class="lede">Senior Full-Stack Developer, strongest in backend services and APIs. Ten years of shipping web systems for property valuation, e-commerce, payments, clinical trials, finance and manufacturing.</p>
+  <ul class="meta">
+    <li><span>Based in</span>Cebu, Philippines</li>
+    <li><span>GitHub</span><a href="https://github.com/johnlibron">github.com/johnlibron</a></li>
+    <li><span>LinkedIn</span><a href="https://linkedin.com/in/john-james-libron">john-james-libron</a></li>
+  </ul>
+</header>
+
+<section aria-labelledby="a-h">
+  <h2 id="a-h">Property valuation platform</h2>
+  <p class="sec-note">Herron Todd White, through Emapta, 2026. A 20+ microservice platform where I built features, fixed production issues and worked on the AI tooling around it.</p>
+  <article class="project">
+    <p class="role">AI-assisted QA</p>
+    <h3>Pre-QA agent</h3>
+    <dl><dt>Problem</dt><dd>Valuation reports needed checking against a large set of compliance rules before a person reviewed them.</dd><dt>What I built</dt><dd>Helped build an agent that checks reports against 100+ rules before QA review. Rules run as code first and an LLM judges only what code cannot, at about US$0.007 per report. Tested releases end to end with Playwright.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">Valuation report</li><li class="hl">100+ rules as code<small>deterministic</small></li><li class="">LLM judges the rest<small>language only</small></li><li class="">QA review</li></ul>
+    <ul class="tags"><li>Python</li><li>Pydantic AI</li><li>Playwright</li><li>LLM agents</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Backend</p>
+    <h3>Job-locking system</h3>
+    <dl><dt>Problem</dt><dd>Two people could edit the same job at once.</dd><dt>What I built</dt><dd>A locking system with take-over requests, timeouts, live lock status and an audit trail.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">Editor opens job</li><li class="hl">Lock held<small>live status</small></li><li class="">Take-over request<small>or timeout</small></li><li class="">Audit trail</li></ul>
+    <ul class="tags"><li>C#</li><li>TypeScript</li><li>React</li><li>PostgreSQL</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Machine learning</p>
+    <h3>Quote-pricing service</h3>
+    <dl><dt>Problem</dt><dd>Choosing a fee for a panel quote is a trade-off between winning the quote and the price.</dd><dt>What I built</dt><dd>Helped build a service that predicts the chance of winning a panel quote at each fee and suggests the best fee for a target win rate.</dd></dl>
+    
+    <ul class="tags"><li>Python</li><li>scikit-learn</li><li>pandas</li><li>FastAPI</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Engineering workflow</p>
+    <h3>Merge gate for AI-written changes</h3>
+    <dl><dt>Problem</dt><dd>AI-written code changes vary in risk, and scripts that write to production data are the riskiest.</dd><dt>What I built</dt><dd>Co-designed a gate that sorts changes from safe-to-merge to blocked and flags scripts that write to production data.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">AI-written change</li><li class="hl">Risk check</li><li class="">Safe to merge</li><li class="">Blocked<small>writes to prod data</small></li></ul>
+    <ul class="tags"><li>GitHub Actions</li><li>Python</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Developer support</p>
+    <h3>AI support agent</h3>
+    <dl><dt>Problem</dt><dd>Helpdesk tickets took manual investigation.</dd><dt>What I built</dt><dd>Helped build and run an agent that investigates tickets and opens draft fix PRs. I reviewed its output, ran approved production workarounds and built the shared PR tracker and runbooks.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">Helpdesk ticket</li><li class="hl">Agent investigates</li><li class="">Draft fix PR</li><li class="">Human review</li></ul>
+    <ul class="tags"><li>LLM agents</li><li>GitHub</li><li>Runbooks</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Platform migration</p>
+    <h3>Rails and Ember to .NET 10 and React</h3>
+    <dl><dt>Problem</dt><dd>A legacy Ruby on Rails and Ember.js platform needed to move to a modern stack.</dd><dt>What I built</dt><dd>Helped migrate to .NET 10 and React on Google Cloud. Set up the new local development environment and ported production fixes after the legacy freeze.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">Rails + Ember.js<small>legacy</small></li><li class="hl">Legacy freeze<small>fixes ported</small></li><li class="">.NET 10 + React<small>Google Cloud</small></li></ul>
+    <ul class="tags"><li>C#</li><li>React</li><li>GKE</li><li>Terraform</li></ul>
+  </article>
+</section>
+
+<section aria-labelledby="b-h">
+  <h2 id="b-h">Earlier projects</h2>
+  <article class="project">
+    <p class="role">Essilor client, 2022 to 2026</p>
+    <h3>B2B ordering portal</h3>
+    <dl><dt>Problem</dt><dd>Customers in 19 countries had to call sales to place orders.</dd><dt>What I built</dt><dd>Online ordering with Salesforce validation and order tracking, plus Citibank payments through the Apigee gateway.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">Customer orders</li><li class="hl">Salesforce validation</li><li class="">Order tracking</li><li class="">Citibank payment<small>via Apigee</small></li></ul>
+    <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Vue.js</li><li>Salesforce API</li><li>Apigee</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Essilor client</p>
+    <h3>Sales reports and rewards</h3>
+    <dl><dt>Problem</dt><dd>Customers needed up-to-date balances, and rewards had to apply the moment an order was placed.</dd><dt>What I built</dt><dd>Account balance and sales reports built from monthly data warehouse files, and a rewards system that calculates and applies rewards at order time.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">Monthly warehouse files</li><li class="hl">Load and check<small>Spring Batch</small></li><li class="">Reports<small>balances and sales</small></li></ul>
+    <ul class="tags"><li>Spring Batch</li><li>PostgreSQL</li><li>Redis</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Signant Health, 2021 to 2022</p>
+    <h3>Clinical trial eCOA apps</h3>
+    <dl><dt>Problem</dt><dd>Patients in trials for Pfizer, AstraZeneca, Merck, Roche and GSK report outcomes on their own devices, and the data has to be accurate and compliant.</dd><dt>What I built</dt><dd>Backend services and web screens for apps used on Android, Windows Surface and web, backed by pair programming, unit tests and code review.</dd></dl>
+    
+    <ul class="tags"><li>Java 11</li><li>Spring Boot</li><li>Angular</li><li>Kafka</li><li>Cucumber</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Alliance Software, 2016 to 2021</p>
+    <h3>Factory and trading systems</h3>
+    <dl><dt>Problem</dt><dd>Japanese manufacturers, a trading firm and an exchange needed manual work replaced and slow systems fixed.</dd><dt>What I built</dt><dd>Production planning with manager approvals, a group-wide HR workflow, test-room booking with a tablet app, barcode stock lookup, a precious-metal trading app, and a fix for slow real-time updates on a cryptocurrency exchange. Led teams of 4 to 10.</dd></dl>
+    
+    <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Python</li><li>Vue.js</li><li>React</li><li>Angular</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">Freelance, 2021</p>
+    <h3>Online coding school fixes</h3>
+    <dl><dt>Problem</dt><dd>A learning platform had payment and subscription bugs and content leaking to unpaid users.</dd><dt>What I built</dt><dd>Credits recalculated at current exchange rates, safer payment checks, a Python Techdegree certification, a Slack join button and a new subscription plan.</dd></dl>
+    
+    <ul class="tags"><li>Ruby on Rails</li><li>Braintree API</li><li>Python</li></ul>
+  </article>
+  <article class="project">
+    <p class="role">MSc thesis, 2018 to 2020</p>
+    <h3>Travel recommendation chatbot</h3>
+    <dl><dt>Problem</dt><dd>Choosing travel places from thousands of reviews is slow.</dd><dt>What I built</dt><dd>A chatbot that recommends places using sentiment analysis of TripAdvisor reviews, deployed on Heroku and connected to Facebook Messenger.</dd></dl>
+    <ul class="flow" aria-label="Flow"><li class="">User message<small>Messenger</small></li><li class="">Webhook</li><li class="hl">Sentiment model<small>TF-IDF, LSA, Doc2Vec</small></li><li class="">Recommendation</li></ul>
+    <ul class="tags"><li>Python</li><li>NLTK</li><li>Gensim</li><li>scikit-learn</li></ul>
+  </article>
+</section>
+
+<section aria-labelledby="c-h">
+  <h2 id="c-h">Where</h2>
+  <ul class="where">
+    <li><span>2026 to now</span>Emapta, for Herron Todd White</li>
+    <li><span>2022 to 2026</span>Xurpas, for Essilor and Globe Telecom</li>
+    <li><span>2021 to 2022</span>KGTiger, for Signant Health</li>
+    <li><span>2021</span>Freelance</li>
+    <li><span>2016 to 2021</span>Alliance Software</li>
+  </ul>
+  <p class="sec-note" style="margin-top:16px">BS Information Technology (Cum Laude) and MS Computer Science (30/36 units), Cebu Institute of Technology University. Oracle Certified Associate, Java SE 8.</p>
+</section>
+
+<footer>
+  <p>Client data, screenshots and internal details are left out on purpose.</p>
+  <p>Code samples on <a href="https://github.com/johnlibron">GitHub</a>.</p>
+</footer>
+</div>
+</body>
+</html>
